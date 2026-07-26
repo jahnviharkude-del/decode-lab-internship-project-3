@@ -1,0 +1,38 @@
+# Project 1: To-Do List
+# Junior Python Developer Track - DecodeLabs
+
+def main():
+    # STORAGE: Empty list to hold tasks
+    my_tasks = []
+
+    while True:
+        print("\n--- TO-DO LIST MENU ---")
+        print("1. Add a task")
+        print("2. View tasks")
+        print("3. Exit")
+
+        choice = input("Enter your choice (1/2/3): ")
+
+        if choice == "1":
+            task = input("Enter your task: ")
+            my_tasks.append(task)  # PROCESS: Append task
+            print(f"Task '{task}' added successfully!")
+
+        elif choice == "2":
+            print("\n--- YOUR TASKS ---")
+            if not my_tasks:
+                print("No tasks yet. Add one!")
+            else:
+                # DISPLAY: Professional polish with enumerate
+                for idx, task in enumerate(my_tasks, start=1):
+                    print(f"{idx}. {task}")
+
+        elif choice == "3":
+            print("Exiting program. Goodbye!")
+            break
+
+        else:
+            print("Invalid choice. Please try again.")
+
+if __name__ == "__main__":
+    main()
